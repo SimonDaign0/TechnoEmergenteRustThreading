@@ -20,7 +20,7 @@ fn main() {
             while a.load(Acquire) == 0 {
                 wait_bitset(&a, 0, n); //0b00000001 et 0b00000010
             }
-            println!("Thread {} reveille", n);
+            println!("Thread {} réveillé", n);
             awake_threads.fetch_add(1, Release);
         });
     }
@@ -28,7 +28,7 @@ fn main() {
     let mut input = String::new();
     while threads_awake.load(Acquire) < 2 {
         input.clear();
-        println!("Numero du thread a reveiller: ");
+        println!("Numero du thread a réveiller: ");
         stdin().read_line(&mut input).unwrap();
 
         if let Ok(num) = input.trim().parse::<u32>() {
@@ -38,7 +38,7 @@ fn main() {
         }
     }
 
-    println!("tout les threads sont eveilee");
+    println!("tout les threads sont éveilée");
 }
 
 pub fn sleep(dur: Duration) {
@@ -76,7 +76,7 @@ pub fn wake(a: &AtomicU32, th_count: u32) {
             libc::SYS_futex,
             a as *const AtomicU32,
             libc::FUTEX_WAKE,
-            th_count, // Le nombre de thread a reveiller
+            th_count, // Le nombre de thread a réveiller
         );
     }
 }
@@ -101,7 +101,7 @@ pub fn wake_bitset(a: &AtomicU32, th_count: u32, mask: u32) {
             libc::SYS_futex,
             a as *const AtomicU32,
             libc::FUTEX_WAKE_BITSET,
-            th_count,                           // Le nombre de thread a reveiller
+            th_count,                           // Le nombre de thread a réveiller
             std::ptr::null::<libc::timespec>(), //ignoree
             std::ptr::null::<libc::timespec>(), //ignoree
             mask, //le mask de bits utiliser pour reveiller le wait_bitset
